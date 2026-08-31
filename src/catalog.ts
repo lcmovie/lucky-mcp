@@ -1,7 +1,7 @@
-import catalogData from "../api/endpoints.json" with { type: "json" };
+import { generatedCatalog } from "./generated-catalog.js";
 import type { ApiEndpoint, HttpMethod } from "./types.js";
 
-export const catalog = catalogData as ApiEndpoint[];
+export const catalog = generatedCatalog;
 
 function templateToRegex(template: string): RegExp {
   const escaped = template
