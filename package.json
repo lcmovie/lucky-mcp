@@ -1,0 +1,56 @@
+{
+  "name": "lucky-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Lucky using its OpenToken API",
+  "type": "module",
+  "bin": {
+    "lucky-mcp": "build/index.js"
+  },
+  "files": [
+    "build",
+    "api",
+    "README.md",
+    "README_EN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "catalog": "node scripts/extract-api-catalog.mjs",
+    "check": "npm run catalog && npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "lucky",
+    "mcp",
+    "model-context-protocol",
+    "opentoken",
+    "ddns",
+    "reverse-proxy"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lcmovie/lucky-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lcmovie/lucky-mcp/issues"
+  },
+  "homepage": "https://github.com/lcmovie/lucky-mcp#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "undici": "^7.16.0",
+    "zod": "^4.1.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "tsx": "^4.20.5",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "description": "Mutations that lucky-mcp permanently blocks regardless of MCP client instructions.",
+  "rules": [
+    {
+      "path": "/api/login",
+      "methods": ["POST", "PUT", "PATCH", "DELETE"],
+      "reason": "Lucky administrator authentication mutation"
+    },
+    {
+      "path": "/api/baseconfigure",
+      "methods": ["PUT", "PATCH"],
+      "protectedFields": [
+        "AdminAccount",
+        "AdminPassword",
+        "OldPassword",
+        "OpenToken",
+        "EnableOpenToken",
+        "OpenTokenConfirmed"
+      ],
+      "reason": "Admin account, password, and OpenToken must not be modified"
+    }
+  ]
+}

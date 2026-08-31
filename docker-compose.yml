@@ -1,0 +1,13 @@
+services:
+  lucky-mcp:
+    build: .
+    image: lucky-mcp:local
+    environment:
+      LUCKY_BASE_URL: ${LUCKY_BASE_URL}
+      LUCKY_OPEN_TOKEN: ${LUCKY_OPEN_TOKEN}
+      LUCKY_TLS_VERIFY: ${LUCKY_TLS_VERIFY:-true}
+      LUCKY_TIMEOUT_MS: ${LUCKY_TIMEOUT_MS:-15000}
+    stdin_open: true
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
